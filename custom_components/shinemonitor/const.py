@@ -34,6 +34,11 @@ AUTH_ERROR_CODES: Final = frozenset(
         3,
         4,
         5,
+        7,  # ERR_MISSING_PARAMETER (often a bad signature)
+        15,  # ERR_NOT_FOUND_COMPANY_KEY
+        16,  # ERR_PASSWORD_VERIF_FAIL
+        25,  # ERR_USR_DISABLED
+        261,  # ERR_NOT_FOUND_USR
         10006,
         10007,
     }

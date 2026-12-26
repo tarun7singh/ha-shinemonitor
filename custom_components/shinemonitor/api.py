@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import aiohttp
+from yarl import URL
 
 from .const import (
     AUTH_ERROR_CODES,
@@ -121,7 +122,9 @@ class ShineClient:
 
     async def _request(self, url: str, action: str) -> dict[str, Any]:
         try:
-            async with self.session.get(url, timeout=REQUEST_TIMEOUT) as resp:
+            # Keep the signed query string byte-stable; yarl re-encoding of
+            # usernames with '@' otherwise breaks auth (ERR_PASSWORD_VERIF_FAIL).
+            async with self.session.get(URL(url, encoded=True), timeout=REQUEST_TIMEOUT) as resp:
                 resp.raise_for_status()
                 body: dict[str, Any] = await resp.json(content_type=None)
         except asyncio.TimeoutError as err:
